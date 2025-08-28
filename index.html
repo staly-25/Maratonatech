@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeDrive Sentinel - Sensor Inteligente de Colisão Veicular</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+           
+        :root {
+            --primary: #2563eb;
+            --secondary: #0f172a;
+            --accent: #dc2626;
+            --light: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .emergency-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13a1 1 0 102 0V9.414l1.293 1.293a1 1 0 001.414-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <span class="ml-3 text-2xl font-bold text-gray-900">SafeDrive Sentinel</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#sobre" class="text-gray-700 hover:text-blue-600 font-medium">Sobre</a>
+                    <a href="#tecnologia" class="text-gray-700 hover:text-blue-600 font-medium">Tecnologia</a>
+                    <a href="#beneficios" class="text-gray-700 hover:text-blue-600 font-medium">Benefícios</a>
+                    <a href="#custos" class="text-gray-700 hover:text-blue-600 font-medium">Custos</a>
+                    <a href="#contato" class="text-gray-700 hover:text-blue-600 font-medium">Contato</a>
+                </div>
+                
+                <button class="md:hidden text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white">
+        <div class="container mx-auto px-6 py-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6">Revolucionando a Segurança Veicular</h1>
+                    <p class="text-xl mb-8 opacity-90">
+                        Sensor inteligente que detecta colisões, monitora sinais vitais e aciona socorro automático integrado ao SAMU.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#tecnologia" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                            Saiba Mais
+                        </a>
+                        <a href="#contato" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition">
+                            Solicitar Demo
+                        </a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3f3203e5-f1a5-4e0c-ba07-8837beb470f4.png" alt="Dispositivo de sensor veicular moderno instalado no painel do carro com interface digital mostrando dados de segurança em tempo real" class="rounded-xl shadow-2xl" onerror="this.style.display='none'">
+                    <div class="absolute -inset-4 bg-blue-500 rounded-xl opacity-20 -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre o Projeto -->
+    <section id="sobre" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Sistema de Emergência Inteligente</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Desenvolvido por engenheiros biomédicos para salvar vidas através da tecnologia de ponta
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-100 transition-all duration-300">
+                    <div class="w-16 h-16 bg-red-100 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Detecção Instantânea</h3>
+                    <p class="text-gray-600">
+                        Sensores de impacto de alta precisão que identificam colisões em milissegundos com 99.9% de acurácia.
+                    </p>
+                </div>
+
+                <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-100 transition-all duration-300">
+                    <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Monitoramento Vital</h3>
+                    <p class="text-gray-600">
+                        Avaliação contínua de sinais vitais dos ocupantes através de sensores biométricos não-invasivos.
+                    </p>
+                </div>
+
+                <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-100 transition-all duration-300">
+                    <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Integração SAMU</h3>
+                    <p class="text-gray-600">
+                        Comunicação automática com serviços de emergência, enviando localização precisa e dados médicos críticos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tecnologia -->
+    <section id="tecnologia" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Tecnologia Avançada</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Sistema integrado com as mais modernas tecnologias de sensoriamento e comunicação
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Arquitetura do Sistema</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white font-bold">1</span>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="font-semibold">Sensores de Impacto</h4>
+                                <p class="text-gray-600">Acelerômetros triaxiais e giroscópios com taxa de amostragem de 1kHz</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white font-bold">2</span>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="font-semibold">Biossensores</h4>
+                                <p class="text-gray-600">Monitoramento de frequência cardíaca, oxigenação e resposta pupilar</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white font-bold">3</span>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="font-semibold">Comunicação</h4>
+                                <p class="text-gray-600">4G/5G, WiFi e Bluetooth para integração com sistemas de emergência</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/80377420-ae8d-4cc7-8df0-f7bbe9109424.png" alt="Diagrama técnico mostrando a arquitetura do sistema de sensores com componentes eletrônicos e fluxo de dados para central de emergência" class="rounded-xl shadow-lg" onerror="this.style.display='none'">
+                </div>
+            </div>
+
+            <!-- Integração -->
+            <div class="bg-white rounded-2xl p-8 shadow-lg">
+                <h3 class="text-2xl font-semibold mb-8 text-center">Integração Multiplataforma</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-10 h-10 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h6.5a.75.75 0 000-1.5h-6.5z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold mb-2">Smartphone</h4>
+                        <p class="text-gray-600">App dedicado com alertas, histórico e configurações</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-10 h-10 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v1a1 1 0 002 0V5z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold mb-2">Smartwatch</h4>
+                        <p class="text-gray-600">Monitoramento contínuo e alertas táteis</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-10 h-10 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13a1 1 0 102 0V9.414l1.293 1.293a1 1 0 001.414-1.414z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold mb-2">Central SAMU</h4>
+                        <p class="text-gray-600">Comunicação automática com dados estruturados</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios -->
+    <section id="beneficios" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Benefícios e Impacto</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Transformando a resposta a emergências veiculares com tecnologia inteligente
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl font-bold">60%</span>
+                    </div>
+                    <h4 class="font-semibold mb-2">Redução no Tempo de Resposta</h4>
+                    <p class="text-gray-600">Alertas automáticos aceleram o socorro</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl font-bold">45%</span>
+                    </div>
+                    <h4 class="font-semibold mb-2">Mais Chance de Sobrevivência</h4>
+                    <p class="text-gray-600">Dados vitais críticos para tratamento</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl font-bold">80%</span>
+                    </div>
+                    <h4 class="font-semibold mb-2">Menos Falsos Positivos</h4>
+                    <p class="text-gray-600">Algoritmos inteligentes de detecção</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl font-bold">24/7</span>
+                    </div>
+                    <h4 class="font-semibold mb-2">Monitoramento Contínuo</h4>
+                    <p class="text-gray-600">Operação ininterrupta com backup</p>
+                </div>
+            </div>
+
+            <!-- Medidas de Segurança -->
+            <div class="bg-gray-50 rounded-2xl p-8">
+                <h3 class="text-2xl font-semibold mb-6 text-center">Medidas de Segurança Avançadas</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-semibold mb-4 text-red-600">Proteção de Dados</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li>• Criptografia end-to-end AES-256</li>
+                            <li>• Compliance com LGPD e GDPR</li>
+                            <li>• Armazenamento seguro em nuvem</li>
+                            <li>• Anonimização de dados sensíveis</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-4 text-red-600">Resiliência do Sistema</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li>• Backup de bateria 72h</li>
+                            <li>• Redundância de comunicação</li>
+                            <li>• Auto-diagnóstico contínuo</li>
+                            <li>• Atualizações OTA seguras</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custos e Riscos -->
+    <section id="custos" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Análise de Custos e Riscos</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Investimento inteligente em segurança com retorno mensurável em vidas salvas
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 mb-16">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Estrutura de Custos</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center py-3 border-b">
+                            <span class="text-gray-600">Dispositivo Hardware</span>
+                            <span class="font-semibold">R$ 1.200 - R$ 1.800</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b">
+                            <span class="text-gray-600">Instalação Profissional</span>
+                            <span class="font-semibold">R$ 200 - R$ 400</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b">
+                            <span class="text-gray-600">Assinatura Mensal (SAMU)</span>
+                            <span class="font-semibold">R$ 49,90/mês</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b">
+                            <span class="text-gray-600">Manutenção Anual</span>
+                            <span class="font-semibold">R$ 150/ano</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Riscos Técnicos Mitigados</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-semibold text-red-600 mb-2">Falha de Comunicação</h4>
+                            <p class="text-gray-600">Redundância multi-operadora e satélite backup</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-semibold text-red-600 mb-2">Falsos Positivos</h4>
+                            <p class="text-gray-600">Algoritmos AI com taxa de erro < 0.1%</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-semibold text-red-600 mb-2">Privacidade</h4>
+                            <p class="text-gray-600">Criptografia avançada e compliance regulatório</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-blue-600 text-white rounded-2xl p-8 text-center emergency-pulse">
+                <h3 class="text-2xl font-semibold mb-4">ROI em Vidas Salvas</h3>
+                <p class="text-lg mb-6">
+                    Estima-se que o sistema possa prevenir até 30% das mortes em acidentes graças ao<br>
+                    tempo reduzido de resposta e dados médicos precisos
+                </p>
+                <div class="bg-white bg-opacity-20 rounded-lg p-4 inline-block">
+                    <span class="text-3xl font-bold">3-5 min</span>
+                    <p class="text-sm">Tempo médio de economia no socorro</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Entre em Contato</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Pronto para implementar a segurança inteligente na sua frota ou comunidade?
+                </p>
+            </div>
+
+            <div class="max-w-2xl mx-auto bg-gray-50 rounded-2xl p-8">
+                <form class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nome Completo</label>
+                        <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Telefone</label>
+                        <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Mensagem</label>
+                        <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                        Solicitar Proposta
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13a1 1 0 102 0V9.414l1.293 1.293a1 1 0 001.414-1.414z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <span class="ml-3 text-xl font-bold">SafeDrive Sentinel</span>
+                    </div>
+                    <p class="text-gray-400">
+                        Tecnologia que salva vidas através da inovação em segurança veicular.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#sobre" class="hover:text-white">Sobre</a></li>
+                        <li><a href="#tecnologia" class="hover:text-white">Tecnologia</a></li>
+                        <li><a href="#beneficios" class="hover:text-white">Benefícios</a></li>
+                        <li><a href="#custos" class="hover:text-white">Custos</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contato</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>contato@safedrive.com</li>
+                        <li>+55 (85) 9 4002-8922</li>
+                        <li>Fortaleza CE, </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Certificações</h4>
+                    <div class="flex space-x-4">
+                        <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center">
+                            <span class="text-xs font-bold">ANVISA</span>
+                        </div>
+                        <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center">
+                            <span class="text-xs font-bold">INMETRO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2025 SafeDrive Sentinel. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple form validation
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Obrigado pelo seu interesse! Entraremos em contato em breve.');
+                form.reset();
+            });
+        }
+    </script>
+</body>
+</html>
